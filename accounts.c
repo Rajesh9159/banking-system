@@ -1,8 +1,10 @@
+
 #include "banking.h"
 
 static unsigned long makeAccountNumber(void)
 {
-    return 100000UL + (unsigned long)(rand() % 900000);
+    return (unsigned long)ACCOUNT_PREFIX * 1000000UL +
+           (unsigned long)(rand() % 1000000);
 }
 
 static int makePin(void)
@@ -40,6 +42,7 @@ Customer *login(Customer *head)
     }
 
     pin = readNumber("Enter 4-digit PIN: ", 1000, 9999);
+
     customer = findAccount(head, accountNumber);
 
     if (customer == NULL || customer->pin != pin)
@@ -58,6 +61,7 @@ void createAccount(Customer **head)
     unsigned long number;
 
     customer = calloc(1, sizeof(Customer));
+
     if (customer == NULL)
     {
         printf("Memory allocation failed.\n");
@@ -67,6 +71,7 @@ void createAccount(Customer **head)
     do
     {
         number = makeAccountNumber();
+
     } while (findAccount(*head, number) != NULL);
 
     customer->accountNumber = number;
@@ -79,9 +84,11 @@ void createAccount(Customer **head)
     readText("Enter date of birth (DD-MM-YYYY): ", customer->dob, DATE_SIZE);
 
     printf("Account type:\n1. Savings\n2. Current\n");
+
     customer->accountType = (AccountType)readNumber("Enter choice: ", 1, 2);
 
     customer->balance = OPENING_BALANCE;
+
     getCurrentDate(customer->openingDate, sizeof(customer->openingDate));
 
     customer->next = NULL;
@@ -91,8 +98,10 @@ void createAccount(Customer **head)
     else
     {
         temp = *head;
+
         while (temp->next != NULL)
             temp = temp->next;
+
         temp->next = customer;
     }
 
@@ -111,6 +120,7 @@ void updateAccount(Customer *head)
     int choice;
 
     customer = login(head);
+
     if (customer == NULL)
         return;
 
@@ -127,22 +137,28 @@ void updateAccount(Customer *head)
             case 1:
                 readText("Enter new name: ", customer->name, NAME_SIZE);
                 break;
+
             case 2:
                 readText("Enter new address: ", customer->address, ADDRESS_SIZE);
                 break;
+
             case 3:
                 readText("Enter new phone: ", customer->phone, PHONE_SIZE);
                 break;
+
             case 4:
                 readText("Enter new email: ", customer->email, EMAIL_SIZE);
                 break;
+
             case 5:
                 readText("Enter new date of birth: ", customer->dob, DATE_SIZE);
                 break;
+
             case 6:
                 printf("1. Savings\n2. Current\n");
                 customer->accountType = (AccountType)readNumber("Enter type: ", 1, 2);
                 break;
+
             case 0:
                 return;
         }
@@ -158,6 +174,7 @@ void deleteAccount(Customer **head)
     Customer *previous = NULL;
 
     customer = login(*head);
+
     if (customer == NULL)
         return;
 
