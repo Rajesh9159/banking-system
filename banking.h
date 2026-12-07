@@ -1,3 +1,4 @@
+
 #ifndef BANKING_H
 #define BANKING_H
 
@@ -13,6 +14,8 @@
 #define DATE_SIZE 20
 #define DATA_FILE "bank_data.dat"
 #define OPENING_BALANCE 1000.0
+
+#define ACCOUNT_PREFIX 2026
 
 typedef enum
 {
